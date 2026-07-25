@@ -1,1 +1,102 @@
 @import "tailwindcss";
+
+/* Design tokens. Adding a new color/shadow here immediately makes the matching
+   Tailwind utility available (e.g. `--color-ink-500` -> `text-ink-500`). */
+@theme {
+	--color-primary: #1e88e5;
+	--color-primary-dark: #1669b5;
+	--color-primary-darker: #0f4c82;
+	--color-primary-tint-1: #eaf4fd;
+	--color-primary-tint-2: #cfe7fb;
+	--color-primary-tint-3: #8fc6f5;
+
+	--color-canvas: #f5f7fa;
+	--color-surface: #ffffff;
+	--color-surface-alt: #fafbfc;
+
+	--color-ink-900: #152238;
+	--color-ink-700: #37455c;
+	--color-ink-500: #647087;
+	--color-ink-400: #98a4b5;
+	--color-ink-300: #d2d9e2;
+
+	--color-line: #e3e8ef;
+	--color-line-strong: #cbd5e1;
+
+	--color-success: #17a34a;
+	--color-success-tint: #e8f8ee;
+	--color-danger: #dc2626;
+	--color-danger-tint: #fdecec;
+	--color-warning: #d97706;
+	--color-warning-tint: #fdf1e0;
+
+	/* FT Digital card palette (printed ID card only). */
+	--color-brand-navy: #1b3a5f;
+	--color-brand-navy-deep: #14304f;
+	--color-brand-teal: #3d8b89;
+	--color-brand-teal-dark: #2f7370;
+	--color-brand-teal-tint: #eef5f4;
+
+	--shadow-card:
+		0 10px 30px -10px rgb(21 34 56 / 0.14), 0 2px 8px -2px rgb(21 34 56 / 0.06);
+	--shadow-modal: 0 30px 70px -18px rgb(15 25 42 / 0.4);
+	--shadow-soft: 0 1px 2px rgb(21 34 56 / 0.06);
+
+	--animate-card-in: card-in 0.45s ease;
+	--animate-toast-in: toast-in 0.25s ease;
+
+	@keyframes card-in {
+		from {
+			opacity: 0;
+			transform: translateY(10px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+
+	@keyframes toast-in {
+		from {
+			opacity: 0;
+			transform: translateX(16px);
+		}
+		to {
+			opacity: 1;
+			transform: none;
+		}
+	}
+}
+
+/* `inline` so the font utilities emit the next/font variable directly rather
+   than through a second layer of indirection. */
+@theme inline {
+	--font-display: var(--font-plus-jakarta-sans), sans-serif;
+	--font-body: var(--font-inter), sans-serif;
+	--font-mono: var(--font-ibm-plex-mono), monospace;
+}
+
+@layer base {
+	html,
+	body {
+		height: 100%;
+	}
+}
+
+/* Applies to a plain browser Ctrl+P. react-to-print's iframe gets its own copy
+   of these rules via the `pageStyle` option in app/result/page.tsx. */
+@media print {
+	html,
+	body {
+		height: auto;
+		background: #ffffff;
+	}
+
+	/* Browsers drop background colours and images from printouts by default,
+	   which would erase the card's gradient header, badges and barcode. */
+	.print-sheet,
+	.print-sheet * {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+}
