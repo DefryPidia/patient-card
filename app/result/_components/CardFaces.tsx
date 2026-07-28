@@ -8,18 +8,18 @@ import {
 	Mail,
 	Phone,
 	PhoneCall,
-	QrCode,
 	RotateCcw,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import {
+	CARD_BACK_ILLUSTRATION,
 	CARD_CONTACT,
 	CARD_EMERGENCY,
 	CARD_FIELD_LABELS,
+	CARD_FRONT_DECOR,
 	CARD_FRONT_LABEL,
 	CARD_HEADER,
 	CARD_NOTICES,
-	CARD_QR,
 	CARD_RULES,
 	CARD_SECTION_TITLES,
 	CARD_TAGLINE,
@@ -36,7 +36,7 @@ import type { PatientRecord } from "../../_lib/Types";
 export const CARD_SIZE_CLASSES = "h-[601px] w-[354px] shrink-0";
 
 const CARD_SURFACE_CLASSES =
-	"flex flex-col overflow-hidden rounded-xl border border-line bg-white";
+	"flex flex-col overflow-hidden rounded-xl border border-line bg-[#FBF9F7]";
 
 const RULE_ICONS: Record<CardRuleIcon, typeof IdCard> = {
 	id: IdCard,
@@ -51,27 +51,24 @@ type CardFaceProps = {
 };
 
 /* ------------------------------------------------------------------ */
-/* Shared header                                                       */
+/* Shared header — FARE logo left, red title bar bleeding off the right */
 /* ------------------------------------------------------------------ */
 
 function CardHeader() {
 	return (
-		<div className="relative h-[86px] shrink-0 bg-white">
+		<div className="relative h-[96px] shrink-0 bg-[#FBF9F7]">
 			{/* biome-ignore lint/performance/noImgElement: plain <img> so the print
 			    clone never inherits next/image lazy-loading inside a hidden node */}
 			<img
 				src={CARD_HEADER.logoSrc}
 				alt={CARD_HEADER.logoAlt}
-				width={328}
-				height={98}
-				className="absolute top-1/2 left-4 h-[46px] w-auto -translate-y-1/2"
+				width={1188}
+				height={1324}
+				className="absolute top-1/2 left-4 h-[70px] w-auto -translate-y-1/2"
 			/>
-			<div className="absolute top-1/2 right-0 -translate-y-1/2 rounded-l-full bg-brand-navy py-2.5 pr-6 pl-8 text-center text-white">
-				<div className="text-[11px] leading-tight font-extrabold tracking-[0.08em]">
-					{CARD_HEADER.titleLine1}
-				</div>
-				<div className="text-[10px] leading-tight font-bold tracking-[0.05em]">
-					{CARD_HEADER.titleLine2}
+			<div className="absolute top-[19px] right-0 rounded-l-[20px] bg-fare-red py-2.5 pr-5 pl-6 text-white">
+				<div className="text-[11px] leading-tight font-extrabold tracking-[0.02em] whitespace-nowrap">
+					{CARD_HEADER.title}
 				</div>
 			</div>
 		</div>
@@ -119,7 +116,7 @@ export function IdCardFront({ record, className }: CardFaceProps) {
 			<CardHeader />
 
 			<div className="relative flex flex-1 flex-col overflow-hidden">
-				<div className="mt-1 flex justify-center">
+				<div className="flex justify-center">
 					<div className="size-[156px] overflow-hidden rounded-xl border border-line-strong bg-canvas">
 						{record.photo ? (
 							// biome-ignore lint/performance/noImgElement: in-memory data URL
@@ -132,10 +129,13 @@ export function IdCardFront({ record, className }: CardFaceProps) {
 					</div>
 				</div>
 
-				<dl className="mt-4 space-y-[7px] px-5 text-[10.5px] leading-tight text-ink-900">
+				{/* Measured: at 10px the longest label needs 105px and the longest
+				    programme name 202px. 15 + 108 + 9 + 202 + 15 = 349 of the 354px
+				    card, so both stay on one line as in the design. */}
+				<dl className="mt-5 space-y-[9px] px-[15px] text-[10px] leading-tight text-ink-900">
 					{rows.map((row) => (
 						<div key={row.label} className="flex">
-							<dt className="w-[122px] shrink-0">{row.label}</dt>
+							<dt className="w-[108px] shrink-0">{row.label}</dt>
 							<dd className="flex flex-1 gap-1.5">
 								<span aria-hidden="true">:</span>
 								<span className="flex-1 font-medium">{row.value}</span>
@@ -144,75 +144,51 @@ export function IdCardFront({ record, className }: CardFaceProps) {
 					))}
 				</dl>
 
-				<p className="mt-3.5 px-5 text-[11px] font-bold text-brand-navy">
+				<p className="mt-4 px-[15px] text-[11px] font-bold text-fare-red">
 					{CARD_FIELD_LABELS.validUntilPrefix}{" "}
 					{formatCardDate(record.cardExpiry)}
 				</p>
 
-				<CornerSwoosh />
+				{/* biome-ignore lint/performance/noImgElement: static asset, see CardHeader */}
+				<img
+					src={CARD_FRONT_DECOR.src}
+					alt=""
+					width={137}
+					height={166}
+					className="absolute bottom-0 left-0 w-[104px]"
+				/>
 
 				{/* biome-ignore lint/performance/noImgElement: static asset, see CardHeader */}
 				<img
 					src={CARD_FRONT_LABEL.src}
 					alt={CARD_FRONT_LABEL.alt}
-					width={258}
-					height={292}
-					className="absolute right-3.5 bottom-2 w-[104px]"
+					width={290}
+					height={322}
+					className="absolute right-4 bottom-4 w-[88px]"
 				/>
 			</div>
 		</div>
 	);
 }
 
-/** Decorative arcs sweeping out of the bottom-left corner of the front face. */
-function CornerSwoosh() {
-	return (
-		// The viewBox matches the face's own pixel box, so strokes stay circular
-		// and the arcs land exactly where the design puts them.
-		<svg
-			viewBox="0 0 354 515"
-			aria-hidden="true"
-			className="pointer-events-none absolute inset-0 size-full"
-		>
-			<title>Dekorasi</title>
-			<path
-				d="M-6 372 C 18 470 96 515 232 515"
-				fill="none"
-				stroke="var(--color-brand-navy)"
-				strokeWidth="9"
-			/>
-			<path
-				d="M-6 344 C 8 452 84 500 232 500"
-				fill="none"
-				stroke="var(--color-brand-teal)"
-				strokeWidth="9"
-			/>
-		</svg>
-	);
-}
-
-/* ------------------------------------------------------------------ */
-/* Back — entirely static clinic boilerplate, no form data             */
-/* ------------------------------------------------------------------ */
-
 export function IdCardBack({ className }: CardFaceProps) {
 	return (
 		<div className={cn(CARD_SURFACE_CLASSES, className)}>
 			<CardHeader />
 
-			<div className="flex flex-1 flex-col px-4 pt-2 pb-3">
+			<div className="flex flex-1 flex-col px-4 pt-11 pb-3">
 				<div className="grid grid-cols-2 gap-3">
 					<section>
-						<BackHeading tone="teal">{CARD_SECTION_TITLES.rules}</BackHeading>
-						<ul className="mt-1.5 space-y-[7px]">
+						<BackHeading>{CARD_SECTION_TITLES.rules}</BackHeading>
+						<ul className="mt-2 space-y-2">
 							{CARD_RULES.map((rule) => {
 								const RuleIcon = RULE_ICONS[rule.icon];
 								return (
 									<li key={rule.text} className="flex gap-1.5">
-										<span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-teal-dark text-white">
+										<span className="mt-px flex size-[17px] shrink-0 items-center justify-center rounded-full bg-fare-red text-white">
 											<RuleIcon className="size-2.5" strokeWidth={2.4} />
 										</span>
-										<span className="text-[6.5px] leading-[1.45] text-ink-700">
+										<span className="text-[7px] leading-[1.45] text-ink-900">
 											{rule.text}
 										</span>
 									</li>
@@ -222,14 +198,14 @@ export function IdCardBack({ className }: CardFaceProps) {
 					</section>
 
 					<section>
-						<BackHeading tone="navy">{CARD_SECTION_TITLES.notices}</BackHeading>
-						<ul className="mt-1.5 space-y-[7px] rounded-md border border-brand-teal/25 bg-brand-teal-tint/60 p-2">
+						<BackHeading>{CARD_SECTION_TITLES.notices}</BackHeading>
+						<ul className="mt-2 space-y-2 rounded-lg border border-fare-gold bg-[#FBF9F7] p-2">
 							{CARD_NOTICES.map((notice) => (
 								<li key={notice} className="flex gap-1.5">
-									<span className="mt-px flex size-3 shrink-0 items-center justify-center rounded-full bg-brand-teal text-white">
+									<span className="mt-px flex size-3.5 shrink-0 items-center justify-center rounded-full bg-fare-gold text-white">
 										<Check className="size-2" strokeWidth={3.5} />
 									</span>
-									<span className="text-[6.5px] leading-[1.45] text-ink-700">
+									<span className="text-[7px] leading-[1.45] text-ink-900">
 										{notice}
 									</span>
 								</li>
@@ -238,55 +214,58 @@ export function IdCardBack({ className }: CardFaceProps) {
 					</section>
 				</div>
 
-				<BackHeading tone="navy" className="mt-4">
+				<BackHeading className="mt-5">
 					{CARD_SECTION_TITLES.contact}
 				</BackHeading>
 
-				<div className="mt-1.5 grid grid-cols-2 gap-x-3 gap-y-2">
-					<ContactItem icon={<Phone className="size-2.5" />}>
-						<span className="font-semibold">{CARD_CONTACT.hotlineLabel}</span>
+				<div className="mt-2 grid grid-cols-2 gap-x-3 gap-y-2.5">
+					<ContactItem icon={<Phone className="size-3.5" />}>
+						<span className="font-bold">{CARD_CONTACT.hotlineLabel}</span>
 						<br />
-						{CARD_CONTACT.hotlineValue}
+						<span className="font-bold">{CARD_CONTACT.hotlineValue}</span>
 					</ContactItem>
-					<ContactItem icon={<Globe className="size-2.5" />}>
+					<ContactItem icon={<Globe className="size-3.5" />}>
 						{CARD_CONTACT.website}
 					</ContactItem>
-					<ContactItem icon={<Building2 className="size-2.5" />}>
-						<span className="font-semibold">{CARD_CONTACT.organisation}</span>
+					<ContactItem icon={<Building2 className="size-3.5" />}>
+						<span className="font-bold text-fare-red">
+							{CARD_CONTACT.organisation}
+						</span>
 						<br />
 						{CARD_CONTACT.address}
 					</ContactItem>
-					<ContactItem icon={<Mail className="size-2.5" />}>
+					<ContactItem icon={<Mail className="size-3.5" />}>
 						{CARD_CONTACT.email}
 					</ContactItem>
 				</div>
 
-				<div className="mt-3 flex flex-col items-center">
-					<QrBlock />
-					<p className="mt-1 text-center text-[7px] leading-[1.5] text-ink-700">
-						{CARD_QR.captionLine1}
-						<br />
-						{CARD_QR.captionLine2}
-					</p>
-				</div>
-
-				<div className="mt-auto text-center">
-					<p className="text-[9px] font-extrabold text-brand-navy">
+				<div className="mt-auto flex flex-col items-center">
+					{/* biome-ignore lint/performance/noImgElement: static asset, see CardHeader */}
+					<img
+						src={CARD_BACK_ILLUSTRATION.src}
+						alt={CARD_BACK_ILLUSTRATION.alt}
+						width={176}
+						height={142}
+						className="w-[62px]"
+					/>
+					<p className="mt-2 text-[9px] font-extrabold text-fare-red">
 						{CARD_TAGLINE.primary}
 					</p>
-					<p className="mt-0.5 text-[9px] font-semibold text-brand-teal-dark">
+					<p className="mt-0.5 text-[9px] font-semibold text-fare-gold italic">
 						{CARD_TAGLINE.secondary}
 					</p>
 				</div>
 			</div>
 
-			<div className="flex shrink-0 items-center gap-2.5 bg-brand-teal px-4 py-3 text-white">
+			<div className="h-[6px] shrink-0 bg-fare-gold" />
+
+			<div className="flex shrink-0 items-center gap-2.5 bg-fare-red px-4 py-3 text-white">
 				<CircleAlert className="size-6 shrink-0" strokeWidth={2} />
 				<div>
-					<div className="text-[10.5px] font-extrabold tracking-[0.03em]">
+					<div className="text-[10.5px] font-extrabold tracking-[0.03em] text-fare-gold-light">
 						{CARD_EMERGENCY.title}
 					</div>
-					<div className="text-[8px] leading-tight opacity-95">
+					<div className="text-[8px] leading-tight">
 						{CARD_EMERGENCY.subtitle}
 					</div>
 				</div>
@@ -297,18 +276,15 @@ export function IdCardBack({ className }: CardFaceProps) {
 
 function BackHeading({
 	children,
-	tone,
 	className,
 }: {
 	children: ReactNode;
-	tone: "teal" | "navy";
 	className?: string;
 }) {
 	return (
 		<h3
 			className={cn(
-				"text-[8.5px] font-extrabold tracking-[0.06em]",
-				tone === "teal" ? "text-brand-teal-dark" : "text-brand-navy",
+				"border-b-2 border-fare-gold pb-0.5 text-[9px] font-extrabold tracking-[0.06em] text-fare-red",
 				className,
 			)}
 		>
@@ -326,37 +302,8 @@ function ContactItem({
 }) {
 	return (
 		<div className="flex gap-1.5">
-			<span className="mt-px flex size-4 shrink-0 items-center justify-center rounded-full bg-brand-teal-dark text-white">
-				{icon}
-			</span>
-			<p className="text-[6.5px] leading-[1.45] text-ink-700">{children}</p>
-		</div>
-	);
-}
-
-/**
- * Renders `CARD_QR.imageSrc` when one is supplied, otherwise a placeholder.
- * No QR encoder is installed — drop a PNG in public/asset and point
- * CARD_QR.imageSrc at it, or add a QR package and swap this out.
- */
-function QrBlock() {
-	const imageSrc = (CARD_QR as { imageSrc?: string }).imageSrc;
-
-	if (imageSrc) {
-		return (
-			// biome-ignore lint/performance/noImgElement: static asset, see CardHeader
-			<img
-				src={imageSrc}
-				alt={CARD_QR.value}
-				className="size-[78px] rounded-md border border-line"
-			/>
-		);
-	}
-
-	return (
-		<div className="flex size-[78px] flex-col items-center justify-center gap-0.5 rounded-md border border-dashed border-line-strong bg-surface-alt text-ink-400">
-			<QrCode className="size-8" strokeWidth={1.5} />
-			<span className="text-[5.5px] tracking-wide uppercase">QR pending</span>
+			<span className="mt-px shrink-0 text-fare-red">{icon}</span>
+			<p className="text-[7px] leading-[1.45] text-ink-900">{children}</p>
 		</div>
 	);
 }

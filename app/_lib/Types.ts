@@ -35,3 +35,13 @@ export type SectionId =
 	| "sec-personal"
 	| "sec-medical"
 	| "sec-additional";
+
+/** Result of POSTing a record to /api/submit-to-spreadsheet. */
+export type SubmitResult = {
+	ok: boolean;
+	/** Drive link to the uploaded photo, when the upload succeeded. */
+	photoUrl?: string;
+	/** Row saved, but the Drive upload failed — a partial success. */
+	imageError?: string;
+	error?: string;
+};

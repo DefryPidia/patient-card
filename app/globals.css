@@ -30,12 +30,14 @@
 	--color-warning: #d97706;
 	--color-warning-tint: #fdf1e0;
 
-	/* FT Digital card palette (printed ID card only). */
-	--color-brand-navy: #1b3a5f;
-	--color-brand-navy-deep: #14304f;
-	--color-brand-teal: #3d8b89;
-	--color-brand-teal-dark: #2f7370;
-	--color-brand-teal-tint: #eef5f4;
+	/* FARE / Family Recovery House card palette (printed ID card only).
+	   Red and gold are taken from front-bottom-left-design.svg so the CSS and
+	   the supplied artwork stay in step. */
+	--color-fare-red: #b5171e;
+	--color-fare-red-bright: #da0c1b;
+	--color-fare-gold: #d58c1a;
+	--color-fare-gold-light: #edb44b;
+	--color-fare-gold-tint: #fdf6e8;
 
 	--shadow-card:
 		0 10px 30px -10px rgb(21 34 56 / 0.14), 0 2px 8px -2px rgb(21 34 56 / 0.06);

@@ -30,6 +30,7 @@ import {
 	sanitizePhone,
 } from "../_lib/Format";
 import { loadPatientRecord, savePatientRecord } from "../_lib/PatientStorage";
+import { submitPatientRecord } from "../_lib/SubmitPatient";
 import type {
 	FieldErrors,
 	Gender,
@@ -241,7 +242,7 @@ export default function RegistrationPage() {
 		}, SAVE_DELAY_MS);
 	};
 
-	const handleGenerateCard = () => {
+	const handleGenerateCard = async () => {
 		const nextErrors = validatePatientRecord(record);
 		setErrors(nextErrors);
 
@@ -261,10 +262,32 @@ export default function RegistrationPage() {
 		}
 
 		setPendingAction("generate");
-		timerRef.current = window.setTimeout(() => {
-			savePatientRecord(record);
-			router.push("/result");
-		}, SAVE_DELAY_MS);
+		const result = await submitPatientRecord(record);
+		setPendingAction(null);
+
+		// Keep the work either way, so a refresh after a failed save loses nothing.
+		savePatientRecord(record);
+
+		if (!result.ok) {
+			showToast(
+				"error",
+				"Could not save to the spreadsheet",
+				result.error ?? "Unknown error. Please try again.",
+			);
+			return;
+		}
+
+		// The row landed but Drive rejected the photo — worth saying out loud
+		// rather than letting it pass as a clean save.
+		if (result.imageError) {
+			showToast(
+				"error",
+				"Photo was not uploaded",
+				"The record was saved, but the photo could not be stored in Drive.",
+			);
+		}
+
+		router.push("/result");
 	};
 
 	/* ---------------------------------------------------------------- */

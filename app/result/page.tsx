@@ -60,6 +60,7 @@ export default function ResultPage() {
 		function checkRecord() {
 			const saved = loadPatientRecord();
 			setRecord(saved);
+
 			if (!saved) router.replace("/registration");
 		}
 

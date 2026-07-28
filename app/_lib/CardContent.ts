@@ -32,15 +32,26 @@ export const THERAPY_PROGRAM_LABEL_ID: Record<string, string> = {
    ------------------------------------------------------------------------- */
 
 export const CARD_HEADER = {
-	titleLine1: "KARTU PASIEN",
-	titleLine2: "ADIKSI NARKOTIKA",
-	logoSrc: "/asset/ft-digital.png",
-	logoAlt: "FT Digital Addiction Research & Rehab Center",
+	title: "KARTU PASIEN ADIKSI NARKOTIKA",
+	logoSrc: "/asset/card/back-top-left-logo.png",
+	logoAlt: "FARE — Family Recovery House",
 } as const;
 
+/** Shield + quote block, bottom-right of the front face. */
 export const CARD_FRONT_LABEL = {
-	src: "/asset/card-front-label-1.png",
-	alt: "Pemulihan adalah perjalanan, bukan tujuan akhir. Kami mendampingi setiap langkah Anda.",
+	src: "/asset/card/front-bottom-right-logo.png",
+	alt: "Pemulihan adalah perjalanan, bukan tujuan akhir.",
+} as const;
+
+/** Red + gold corner artwork, bottom-left of the front face. */
+export const CARD_FRONT_DECOR = {
+	src: "/asset/card/front-bottom-left-design.svg",
+} as const;
+
+/** Family illustration above the tagline on the back face. */
+export const CARD_BACK_ILLUSTRATION = {
+	src: "/asset/card/back-bottom-center-logo.png",
+	alt: "",
 } as const;
 
 export type CardRuleIcon = "id" | "lock" | "phone" | "return";
@@ -74,21 +85,14 @@ export const CARD_NOTICES: string[] = [
 export const CARD_CONTACT = {
 	hotlineLabel: "Hotline 24 Jam",
 	hotlineValue: "0811-1000-2424",
-	website: "www.ftrehabcenter.id",
-	email: "info@ftrehabcenter.id",
-	organisation: "FT Digital Addiction Research & Rehab Center",
+	website: "www.farecenter.id",
+	email: "info@farecenter.id",
+	organisation: "FAMILY RECOVERY HOUSE",
 	address: "Jl. Sejahtera No.88, Sentul City, Bogor, Jawa Barat 16810",
 } as const;
 
-export const CARD_QR = {
-	/** Encoded into the QR block on the back of the card. */
-	value: "https://www.ftrehabcenter.id",
-	captionLine1: "Scan untuk informasi",
-	captionLine2: "program & layanan",
-} as const;
-
 export const CARD_TAGLINE = {
-	primary: "Bersama, kita pulih. Bersama, kita kuat.",
+	primary: "Bersama keluarga, menuju pemulihan.",
 	secondary: "“Recovery is Possible, Hope is Real.”",
 } as const;
 
